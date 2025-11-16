@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guide complet pour mettre en ligne votre site WordPress développé localement sur XAMPP vers un hébergeur gratuit. Étapes détaillées pour débutants.">
+    <meta name="keywords" content="WordPress, XAMPP, hébergement gratuit, mettre en ligne, tutoriel WordPress, guide débutant, InfinityFree, base de données, FTP">
+    <meta name="author" content="Jean-Claude Lugo, Développeur Web, Formateur WordPress">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#667eea">
+
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+
+    <title>Mettre en ligne votre site WordPress - Guide pour débutant</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        /* === STYLES PERSONNALISÉS === */
+        
+        /* Variables CSS pour la cohérence des couleurs */
+        :root {
+            --primary-color: #0d6efd;
+            --success-color: #198754;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --dark-color: #212529;
+            --light-bg: #f8f9fa;
+        }
+        
+        /* Corps de la page */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        /* Container principal */
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* En-tête */
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header-section p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        /* Barre de progression globale */
+        .progress-container {
+            background: var(--light-bg);
+            padding: 25px;
+            border-bottom: 3px solid #e9ecef;
+        }
+        
+        .progress {
+            height: 30px;
+            border-radius: 15px;
+            background-color: #e9ecef;
+            overflow: visible;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: visible;
+        }
+        
+        .progress-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            line-height: 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        /* Section de contenu */
+        .content-section {
+            padding: 40px 30px;
+        }
+        
+        /* Carte d'étape */
+        .step-card {
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .step-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* En-tête de l'étape */
+        .step-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+        
+        .step-header:hover {
+            background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+        }
+        
+        .step-header.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .step-number {
+            background: white;
+            color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .step-header.active .step-number {
+            background: white;
+            color: #667eea;
+        }
+        
+        .step-title {
+            flex-grow: 1;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .step-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .step-header.active .step-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* Corps de l'étape */
+        .step-body {
+            padding: 30px;
+            background: white;
+            display: none;
+        }
+        
+        .step-body.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Boîtes d'alerte personnalisées */
+        .info-box {
+            background: #cfe2ff;
+            border-left: 5px solid #0d6efd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .success-box {
+            background: #d1e7dd;
+            border-left: 5px solid #198754;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .danger-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        /* Listes personnalisées */
+        .custom-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .custom-list li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .custom-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .custom-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Boutons personnalisés */
+        .btn-complete {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-complete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+            color: white;
+        }
+        
+        .btn-complete:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Code blocks */
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        /* Badges de statut */
+        .step-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .status-complete {
+            background: #198754;
+            color: white;
+        }
+        
+        /* Section de félicitations */
+        .congratulations {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .congratulations.show {
+            display: block;
+            animation: bounceIn 0.6s ease;
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .congratulations i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Image placeholder */
+        .img-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            margin: 15px 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+            
+            .step-title {
+                font-size: 1.1rem;
+            }
+            
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+                margin-right: 15px;
+            }
+            
+            .content-section {
+                padding: 20px 15px;
+            }
+        }
+
+        /* Table responsive */
+        .table-responsive {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 15px 0;
+        }
+
+        /* Checklist interactive */
+        .checklist-item {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checklist-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+        }
+
+        .checklist-item.checked {
+            background: #d1e7dd;
+            border-color: var(--success-color);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+         /* ===============================
+   SCROLLBAR SIMPLE, CHROME ONLY
+   Couleurs violet → bleu
+   =============================== */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2, #667eea);
+}
+/* =======================================
+   🔝 BOUTON RETOUR HAUT DE PAGE PREMIUM
+   ======================================= */
+#backToTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.6),
+                0 0 25px rgba(118, 75, 162, 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s ease;
+    z-index: 9999;
+}
+
+/* Affichage lorsque visible */
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Effet hover premium */
+#backToTop:hover {
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 0 20px rgba(102, 126, 234, 1),
+                0 0 30px rgba(118, 75, 162, 1);
+}
+
+/* ===============================
+   🖼️ Image responsive dans .img-placeholder
+   =============================== */
+.img-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.img-placeholder img {
+    max-width: 100%;        /* L'image n'excède jamais la largeur du bloc */
+    height: auto;           /* Préserve les proportions */
+    border-radius: 8px;     /* Arrondi léger comme le design général */
+    object-fit: contain;    /* Empêche tout recadrage */
+    display: block;
+}
+
+.img-placeholder img:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transform: scale(1.04);
+    transition: all 0.3s ease;
+}
+
+</style>
+
+</head>
+
+<body>
+    
+    <div class="main-container">
+        <!-- En-tête de la page -->
+        <div class="header-section">
+            <i class="bi bi-cloud-upload" style="font-size: 4rem; margin-bottom: 20px;"></i>
+            <h1>Mettre en ligne votre site WordPress</h1>
+            <p>Guide pas à pas pour débutants - De XAMPP à Internet</p>
+        </div>
+        <!-- En-tête de la page -->
+
+        
+        <!-- Barre de progression -->
+        <div class="progress-container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Votre progression dans ce guide</h5>
+                <button class="btn btn-outline-danger btn-sm" onclick="resetProgress()" title="Réinitialiser votre progression" aria-label="Bouton pour réinitialiser la barre de progression">
+                    <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
+                </button>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" id="globalProgress" role="progressbar" style="width: 0%">
+                    <span class="progress-text">0%</span>
+                </div>
+            </div>
+            <p class="text-center mt-2 mb-0">
+                <span id="completedSteps">0</span> / <span id="totalSteps">8</span> étapes complétées
+            </p>
+        </div>
+        <!-- Barre de progression -->
+        
+        <!-- Contenu principal -->
+        <div class="content-section">
+            
+            <!-- Introduction -->
+            <div class="mb-5">
+                <h2 class="mb-4"><i class="bi bi-info-circle text-primary"></i> Bienvenue !</h2>
+                <p class="lead">Ce guide va vous accompagner étape par étape pour mettre en ligne votre site WordPress développé localement sur XAMPP vers un hébergeur gratuit (InfinityFree).</p>
+                
+                <div class="info-box">
+                    <h5><i class="bi bi-lightbulb"></i> Ce que vous allez apprendre :</h5>
+                    <ul class="mb-0">
+                        <li>Préparer votre site WordPress local</li>
+                        <li>Exporter votre base de données</li>
+                        <li>Créer un compte sur un hébergeur gratuit</li>
+                        <li>Transférer vos fichiers en ligne</li>
+                        <li>Configurer votre site pour qu'il fonctionne en ligne</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box mt-3">
+                    <h5><i class="bi bi-exclamation-triangle"></i> Avant de commencer :</h5>
+                    <ul class="mb-0">
+                        <li>Assurez-vous que votre site fonctionne correctement sur XAMPP</li>
+                        <li>Prévoyez environ 1 heure pour tout le processus</li>
+                        <li>Ayez une adresse email valide pour l'inscription</li>
+                        <li>Suivez les étapes dans l'ordre</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Les étapes -->
+            <div id="stepsContainer">
+                
+                <!-- ÉTAPE 1 : Préparation du site local -->
+                <div class="step-card" data-step="1">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Préparer votre site WordPress local</h3>
+                        <i class="bi bi-chevron-down step-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p class="lead">Avant de transférer votre site, nous devons nous assurer qu'il est prêt.</p>
+                        
+                        <h5 class="mt-4"><i class="bi bi-list-check"></i> Actions à réaliser :</h5>
+                        
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"> Démarrer XAMPP (Apache et MySQL)
+                        </div>
+                        
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"> Ouvrir votre site WordPress dans le navigateur (http:90//localhost/votre-site)
+                        </div>
+                        
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"> Vérifier que toutes les pages fonctionnent correctement
+                        </div>
+                        
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox"> Tester les formulaires et les fonctionnalités
+                        </div>
+                        
+                        <div class="info-box mt-4">
+                            <h5><i class="bi bi-info-circle"></i> Pourquoi cette étape ?</h5>
+                            <p class="mb-0">Il est plus facile de corriger les problèmes sur votre ordinateur que sur Internet. <br> Assurez-vous que tout fonctionne avant de continuer.</p>
+                        </div>
+                        
+                        <div class="warning-box">
+                            <h5><i class="bi bi-exclamation-triangle"></i> Point d'attention :</h5>
+                            <p class="mb-0">Notez bien le nom de votre dossier WordPress dans XAMPP (exemple : <code>mon-site</code>). Vous en aurez besoin plus tard.</p>
+                        </div>
+                        
+                        <button class="btn btn-complete mt-4" onclick="completeStep(1)">
+                            <i class="bi bi-check-circle"></i> Étape terminée
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- ÉTAPE 2 : Export de la base de données -->
+                <div class="step-card" data-step="2">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">Exporter votre base de données</h3>
+                        <i class="bi bi-chevron-down step-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p class="lead">La base de données contient tout le contenu de votre site (articles, pages, paramètres). Nous allons la sauvegarder.</p>
+                        
+                        <h5 class="mt-4"><i class="bi bi-arrow-right-circle"></i> Étapes détaillées :</h5>
+                        
+                        <ol class="custom-list" style="list-style: decimal; padding-left: 20px;">
+                            <li style="padding-left: 10px;">
+                                <strong>Ouvrir phpMyAdmin</strong><br>
+                                Dans votre navigateur, allez sur : 
+                                <div class="code-block mt-2">http:90//localhost/phpmyadmin</div>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Sélectionner votre base de données</strong><br>
+                                Dans la colonne de gauche, cliquez sur le nom de votre base de données WordPress
+                                <div class="info-box mt-2">
+                                    <i class="bi bi-lightbulb"></i> <strong>Astuce :</strong> Le nom commence souvent par "wp_" ou correspond au nom de votre site
+                                </div>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Cliquer sur "Exporter"</strong><br>
+                                En haut de la page, cliquez sur l'onglet "Exporter"
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Choisir la méthode "Rapide"</strong><br>
+                                Sélectionnez l'option "Rapide" (déjà sélectionnée par défaut)
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Format SQL</strong><br>
+                                Assurez-vous que le format est bien "SQL"
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Télécharger</strong><br>
+                                Cliquez sur le bouton "Exécuter"<br>
+                                <div class="success-box mt-2">
+                                    <i class="bi bi-download"></i> Un fichier .sql va se télécharger sur votre ordinateur
+                                </div>
+                            </li>
+                        </ol>
+                        
+                        <div class="warning-box mt-4">
+                            <h5><i class="bi bi-folder"></i> Où sauvegarder ce fichier ?</h5>
+                            <p class="mb-0">Créez un dossier sur votre Bureau appelé "Transfert-WordPress" et mettez-y ce fichier .sql. <br> Vous en aurez besoin à l'étape 6.</p>
+                        </div>
+                        
+                        <div class="img-placeholder">
+                            <img src="exporter.png" alt="image d'illustration de l'export de la base de données" loading="lazy">
+                            <!-- <i class="bi bi-image" style="font-size: 3rem;"></i> -->
+                            <p class="mt-2 mb-0">Capture d'écran : Interface d'export phpMyAdmin</p>
+                        </div>
+                        
+                        <button class="btn btn-complete mt-4" onclick="completeStep(2)">
+                            <i class="bi bi-check-circle"></i> Base de données exportée
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- ÉTAPE 3 : Préparer les fichiers WordPress -->
+                <div class="step-card" data-step="3">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Préparer les fichiers WordPress</h3>
+                        <i class="bi bi-chevron-down step-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p class="lead">Nous allons localiser et préparer tous les fichiers de votre site WordPress.</p>
+                        
+                        <h5 class="mt-4"><i class="bi bi-folder-open"></i> Trouver vos fichiers :</h5>
+                        
+                        <ol class="custom-list" style="list-style: decimal; padding-left: 20px;">
+                            <li style="padding-left: 10px;">
+                                <strong>Ouvrir l'explorateur de fichiers</strong><br>
+                                Sur Windows : appuyez sur les touches <kbd>Windows</kbd> + <kbd>E</kbd>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Naviguer vers XAMPP</strong><br>
+                                Allez dans le dossier :
+                                <div class="code-block mt-2">C:\xampp\htdocs\</div>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Trouver votre dossier WordPress</strong><br>
+                                Vous devriez voir un dossier avec le nom de votre site (exemple : "mon-site")
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Copier le dossier</strong><br>
+                                Faites un clic droit sur le dossier → "Copier"
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Coller dans votre dossier de transfert</strong><br>
+                                Allez dans le dossier "Transfert-WordPress" sur votre Bureau et collez le dossier
+                            </li>
+                        </ol>
+                        
+                        <div class="info-box mt-4">
+                            <h5><i class="bi bi-clock"></i> Temps nécessaire :</h5>
+                            <p class="mb-0">La copie peut prendre quelques minutes selon la taille de votre site (surtout si vous avez beaucoup d'images).</p>
+                        </div>
+                        
+                        <div class="success-box">
+                            <h5><i class="bi bi-check-circle"></i> Vérification :</h5>
+                            <p class="mb-0">Votre dossier "Transfert-WordPress" doit maintenant contenir :
+                                <ul class="mt-2 mb-0">
+                                    <li>Le fichier .sql de votre base de données</li>
+                                    <li>Le dossier complet de votre site WordPress</li>
+                                </ul>
+                            </p>
+                        </div>
+                        
+                        <button class="btn btn-complete mt-4" onclick="completeStep(3)">
+                            <i class="bi bi-check-circle"></i> Fichiers préparés
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- ÉTAPE 4 : Inscription sur InfinityFree -->
+                <div class="step-card" data-step="4">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <h3 class="step-title">Créer un compte sur InfinityFree</h3>
+                        <i class="bi bi-chevron-down step-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p class="lead">InfinityFree est un hébergeur gratuit, simple et fiable pour votre premier site WordPress.</p>
+                        
+                        <div class="success-box">
+                            <h5><i class="bi bi-gift"></i> Pourquoi InfinityFree ?</h5>
+                            <ul class="mb-0">
+                                <li>100% gratuit (pas de carte bancaire nécessaire)</li>
+                                <li>Espace illimité</li>
+                                <li>Bande passante illimitée</li>
+                                <li>Compatible WordPress</li>
+                                <li>Interface en français disponible</li>
+                                <li>Aucune publicité imposée sur votre site</li>
+                            </ul>
+                        </div>
+                        
+                        <h5 class="mt-4"><i class="bi bi-arrow-right-circle"></i> Créer votre compte :</h5>
+                        
+                        <ol class="custom-list" style="list-style: decimal; padding-left: 20px;">
+                            <li style="padding-left: 10px;">
+                                <strong>Aller sur le site</strong><br>
+                                Ouvrez votre navigateur et allez sur :
+                                <div class="code-block mt-2">
+                                    <a href="https://infinityfree.net" target="_blank" style="color: #64ceaa;">https://infinityfree.net</a>
+                                    <button class="copy-btn" onclick="copyToClipboard('https://infinityfree.net')">Copier</button>
+                                </div>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Cliquer sur "Register" (S'inscrire)</strong><br>
+                                Le bouton se trouve en haut à droite de la page
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Remplir le formulaire</strong><br>
+                                <ul class="mt-2">
+                                    <li><strong>Email :</strong> Utilisez une adresse email valide</li>
+                                    <li><strong>Password :</strong> Choisissez un mot de passe sécurisé</li>
+                                    <li>Cochez la case "I agree to the Terms of Service"</li>
+                                </ul>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Valider votre email</strong><br>
+                                Vous allez recevoir un email de confirmation.<br> Cliquez sur le lien dans l'email pour activer votre compte
+                                <div class="warning-box mt-2">
+                                    <i class="bi bi-envelope"></i> Vérifiez aussi votre dossier "Spam" si vous ne recevez pas l'email
+                                </div>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Se connecter</strong><br>
+                                Une fois votre email validé, connectez-vous avec votre email et mot de passe
+                            </li>
+                        </ol>
+                        
+                        <button class="btn btn-complete mt-4" onclick="completeStep(4)">
+                            <i class="bi bi-check-circle"></i> Compte créé et validé
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- ÉTAPE 5 : Créer un site et configurer -->
+                <div class="step-card" data-step="5">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <h3 class="step-title">Créer votre espace d'hébergement</h3>
+                        <i class="bi bi-chevron-down step-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p class="lead">Maintenant que vous avez un compte, créons l'espace où votre site sera hébergé.</p>
+                        
+                        <h5 class="mt-4"><i class="bi bi-plus-circle"></i> Créer un nouveau site :</h5>
+                        
+                        <ol class="custom-list" style="list-style: decimal; padding-left: 20px;">
+                            <li style="padding-left: 10px;">
+                                <strong>Dans votre panneau InfinityFree</strong><br>
+                                Cliquez sur le bouton vert "Create Account" (Créer un compte)
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Choisir un nom de domaine</strong><br>
+                                Vous avez deux options :
+                                <ul class="mt-2">
+                                    <li><strong>Option 1 (Recommandée pour débuter) :</strong> Utiliser un sous-domaine gratuit
+                                        <ul>
+                                            <li>Exemple : votre-site.free.nf</li>
+                                            <li>Tapez le nom que vous voulez avant le point</li>
+                                            <li>Choisissez une extension (.free.nf, .rf.gd, etc.)</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Option 2 :</strong> Utiliser votre propre nom de domaine (si vous en avez un)</li>
+                                </ul>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Remplir les informations</strong><br>
+                                <ul class="mt-2">
+                                    <li><strong>Label :</strong> Un nom pour identifier votre site (exemple : "Mon Premier Site")</li>
+                                    <li><strong>Language :</strong> French (si disponible)</li>
+                                </ul>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Accepter les conditions</strong><br>
+                                Cochez la case et cliquez sur "Create Account"
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Attendre la création</strong><br>
+                                <div class="info-box mt-2">
+                                    <i class="bi bi-clock"></i> La création du compte peut prendre 5 à 10 minutes. <br> Soyez patient !
+                                </div>
+                            </li>
+                        </ol>
+                        
+                        <div class="success-box mt-4">
+                            <h5><i class="bi bi-bookmark"></i> Informations importantes :</h5>
+                            <p>Une fois votre compte créé, notez ces informations (vous les trouverez dans "Account Settings") :</p>
+                            <ul class="mb-0">
+                                <li><strong>Username :</strong> Votre nom d'utilisateur (commence par "epiz_")</li>
+                                <li><strong>Control Panel URL :</strong> L'adresse pour gérer votre site</li>
+                                <li><strong>FTP Hostname :</strong> L'adresse pour envoyer vos fichiers</li>
+                                <li><strong>MySQL Hostname :</strong> L'adresse de votre base de données</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="warning-box">
+                            <h5><i class="bi bi-shield-check"></i> Sécurité :</h5>
+                            <p class="mb-0">Notez ces informations dans un endroit sûr. <br> Ne les partagez jamais avec personne !</p>
+                        </div>
+                        
+                        <button class="btn btn-complete mt-4" onclick="completeStep(5)">
+                            <i class="bi bi-check-circle"></i> Site créé sur InfinityFree
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- ÉTAPE 6 : Upload des fichiers -->
+                <div class="step-card" data-step="6">
+                    <div class="step-header">
+                        <div class="step-number">6</div>
+                        <h3 class="step-title">Transférer vos fichiers WordPress</h3>
+                        <i class="bi bi-chevron-down step-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p class="lead">Nous allons maintenant envoyer tous les fichiers de votre site WordPress sur Internet.</p>
+                        
+                        <h5 class="mt-4"><i class="bi bi-folder-symlink"></i> Accéder au gestionnaire de fichiers :</h5>
+                        
+                        <ol class="custom-list" style="list-style: decimal; padding-left: 20px;">
+                            <li style="padding-left: 10px;">
+                                <strong>Ouvrir le panneau de contrôle</strong><br>
+                                Dans InfinityFree, cliquez sur votre site puis sur "Control Panel"
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Ouvrir le gestionnaire de fichiers</strong><br>
+                                Dans la section "Files", cliquez sur "Online File Manager"
+                                <div class="info-box mt-2">
+                                    <i class="bi bi-lightbulb"></i> Une nouvelle fenêtre va s'ouvrir avec le gestionnaire de fichiers
+                                </div>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Aller dans le dossier "htdocs"</strong><br>
+                                Double-cliquez sur le dossier "htdocs" (c'est là que vous allez mettre vos fichiers WordPress)
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Supprimer les fichiers par défaut</strong><br>
+                                Sélectionnez tous les fichiers présents (ils ne servent à rien) et supprimez-les
+                                <ul class="mt-2">
+                                    <li>Cliquez sur le premier fichier</li>
+                                    <li>Maintenez <kbd>Ctrl</kbd> et cliquez sur les autres</li>
+                                    <li>Clic droit → Delete</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        
+                        <h5 class="mt-4"><i class="bi bi-upload"></i> Télécharger vos fichiers :</h5>
+                        
+                        <ol class="custom-list" style="list-style: decimal; padding-left: 20px;" start="5">
+                            <li style="padding-left: 10px;">
+                                <strong>Créer une archive ZIP</strong><br>
+                                Sur votre ordinateur :
+                                <ul class="mt-2">
+                                    <li>Allez dans votre dossier "Transfert-WordPress"</li>
+                                    <li>Clic droit sur votre dossier WordPress → Envoyer vers → Dossier compressé</li>
+                                    <li>Un fichier .zip va être créé</li>
+                                </ul>
+                                <div class="warning-box mt-2">
+                                    <i class="bi bi-info-circle"></i> Compresser en ZIP permet d'envoyer tous les fichiers d'un coup, c'est beaucoup plus rapide !
+                                </div>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Télécharger le ZIP</strong><br>
+                                Dans le gestionnaire de fichiers :
+                                <ul class="mt-2">
+                                    <li>Cliquez sur le bouton "Upload" (en haut)</li>
+                                    <li>Sélectionnez votre fichier .zip</li>
+                                    <li>Attendez la fin du téléchargement (barre de progression)</li>
+                                </ul>
+                                <div class="info-box mt-2">
+                                    <i class="bi bi-clock"></i> Le téléchargement peut prendre 10 à 30 minutes selon la taille de votre site
+                                </div>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Extraire le ZIP</strong><br>
+                                Une fois le téléchargement terminé :
+                                <ul class="mt-2">
+                                    <li>Clic droit sur le fichier .zip → Extract</li>
+                                    <li>Confirmez l'extraction</li>
+                                    <li>Attendez la fin de l'extraction</li>
+                                </ul>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Déplacer les fichiers</strong><br>
+                                Après l'extraction, vous aurez un dossier. Il faut que les fichiers WordPress soient directement dans "htdocs" :
+                                <ul class="mt-2">
+                                    <li>Ouvrez le dossier extrait</li>
+                                    <li>Sélectionnez TOUS les fichiers à l'intérieur</li>
+                                    <li>Coupez-les (clic droit → Cut)</li>
+                                    <li>Revenez dans "htdocs"</li>
+                                    <li>Collez-les (clic droit → Paste)</li>
+                                </ul>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Nettoyer</strong><br>
+                                Supprimez le fichier .zip et le dossier vide qui restent
+                            </li>
+                        </ol>
+                        
+                        <div class="success-box mt-4">
+                            <h5><i class="bi bi-check-circle"></i> Vérification :</h5>
+                            <p class="mb-0">Dans votre dossier "htdocs", vous devriez maintenant voir directement les fichiers et dossiers WordPress : wp-admin, wp-content, wp-includes, etc.</p>
+                        </div>
+                        
+                        <button class="btn btn-complete mt-4" onclick="completeStep(6)">
+                            <i class="bi bi-check-circle"></i> Fichiers transférés
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- ÉTAPE 7 : Créer et importer la base de données -->
+                <div class="step-card" data-step="7">
+                    <div class="step-header">
+                        <div class="step-number">7</div>
+                        <h3 class="step-title">Créer et configurer la base de données</h3>
+                        <i class="bi bi-chevron-down step-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p class="lead">Votre site a besoin d'une base de données pour fonctionner. <br> Nous allons la créer et y importer vos données.</p>
+                        
+                        <h5 class="mt-4"><i class="bi bi-database"></i> Créer une base de données :</h5>
+                        
+                        <ol class="custom-list" style="list-style: decimal; padding-left: 20px;">
+                            <li style="padding-left: 10px;">
+                                <strong>Retourner dans le Control Panel</strong><br>
+                                Fermez le gestionnaire de fichiers et revenez au Control Panel InfinityFree
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Accéder à MySQL Databases</strong><br>
+                                Dans la section "Databases", cliquez sur "MySQL Databases"
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Créer une nouvelle base</strong><br>
+                                <ul class="mt-2">
+                                    <li>Dans le champ "Create New Database", tapez un nom simple (exemple : "monsite")</li>
+                                    <li>Cliquez sur "Create"</li>
+                                </ul>
+                                <div class="success-box mt-2">
+                                    <i class="bi bi-info-circle"></i> Le nom complet de votre base sera automatiquement créé (exemple : epiz_12345_monsite)
+                                </div>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Noter les informations</strong><br>
+                                Notez précieusement ces informations (vous les verrez après la création) :
+                                <ul class="mt-2">
+                                    <li><strong>Database Name :</strong> Le nom complet de votre base</li>
+                                    <li><strong>Database Username :</strong> Votre nom d'utilisateur</li>
+                                    <li><strong>Database Password :</strong> Votre mot de passe</li>
+                                    <li><strong>MySQL Hostname :</strong> L'adresse du serveur</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        
+                        <h5 class="mt-4"><i class="bi bi-box-arrow-in-down"></i> Importer vos données :</h5>
+                        
+                        <ol class="custom-list" style="list-style: decimal; padding-left: 20px;" start="5">
+                            <li style="padding-left: 10px;">
+                                <strong>Ouvrir phpMyAdmin</strong><br>
+                                Dans le Control Panel, section "Databases", cliquez sur "phpMyAdmin"
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Sélectionner votre base</strong><br>
+                                Dans la colonne de gauche, cliquez sur le nom de votre nouvelle base de données
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Aller dans "Import"</strong><br>
+                                Cliquez sur l'onglet "Importer" en haut de la page
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Sélectionner votre fichier SQL</strong><br>
+                                <ul class="mt-2">
+                                    <li>Cliquez sur "Choisir un fichier" ou "Browse"</li>
+                                    <li>Sélectionnez le fichier .sql que vous aviez exporté à l'étape 2</li>
+                                </ul>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Lancer l'import</strong><br>
+                                <ul class="mt-2">
+                                    <li>Descendez en bas de la page</li>
+                                    <li>Cliquez sur "Exécuter" ou "Go"</li>
+                                    <li>Attendez la fin de l'import (quelques secondes à quelques minutes)</li>
+                                </ul>
+                                <div class="success-box mt-2">
+                                    <i class="bi bi-check-circle"></i> Un message de succès devrait apparaître en vert
+                                </div>
+                            </li>
+                        </ol>
+                        
+                        <div class="warning-box mt-4">
+                            <h5><i class="bi bi-exclamation-triangle"></i> En cas d'erreur :</h5>
+                            <p class="mb-0">Si votre fichier .sql est trop gros (plus de 10 MB), vous devrez peut-être le diviser ou utiliser un client FTP comme FileZilla. <br> Demandez de l'aide à votre formateur dans ce cas.</p>
+                        </div>
+                        
+                        <button class="btn btn-complete mt-4" onclick="completeStep(7)">
+                            <i class="bi bi-check-circle"></i> Base de données importée
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- ÉTAPE 8 : Configuration WordPress -->
+                <div class="step-card" data-step="8">
+                    <div class="step-header">
+                        <div class="step-number">8</div>
+                        <h3 class="step-title">Configurer WordPress pour qu'il fonctionne</h3>
+                        <i class="bi bi-chevron-down step-icon"></i>
+                    </div>
+                    <div class="step-body">
+                        <p class="lead">Dernière étape ! Nous allons dire à WordPress où trouver sa nouvelle base de données.</p>
+                        
+                        <h5 class="mt-4"><i class="bi bi-gear"></i> Modifier le fichier wp-config.php :</h5>
+                        
+                        <ol class="custom-list" style="list-style: decimal; padding-left: 20px;">
+                            <li style="padding-left: 10px;">
+                                <strong>Ouvrir le gestionnaire de fichiers</strong><br>
+                                Retournez dans le Online File Manager (Control Panel → Files → Online File Manager)
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Aller dans htdocs</strong><br>
+                                Ouvrez le dossier "htdocs" où se trouvent vos fichiers WordPress
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Trouver wp-config.php</strong><br>
+                                Cherchez le fichier nommé "wp-config.php" (il est à la racine, avec les autres fichiers)
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Éditer le fichier</strong><br>
+                                <ul class="mt-2">
+                                    <li>Clic droit sur "wp-config.php" → Edit</li>
+                                    <li>Une fenêtre d'édition va s'ouvrir avec le contenu du fichier</li>
+                                </ul>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Modifier les informations de connexion</strong><br>
+                                Trouvez ces lignes (vers le début du fichier) et modifiez-les avec vos informations notées à l'étape 7 :
+                                
+                                <div class="code-block mt-3">
+                                    <pre>
+// ** Réglages MySQL ** //
+define('DB_NAME', 'votre_nom_de_base');     ← Remplacez par votre Database Name
+define('DB_USER', 'votre_utilisateur');     ← Remplacez par votre Database Username  
+define('DB_PASSWORD', 'votre_mot_de_passe'); ← Remplacez par votre Database Password
+define('DB_HOST', 'votre_hostname');        ← Remplacez par votre MySQL Hostname
+                                
+</pre>
+                                </div>
+                                
+                                <div class="warning-box mt-3">
+                                    <i class="bi bi-exclamation-triangle"></i> <strong>Important :</strong> Gardez bien les guillemets simples ' ' et ne supprimez pas les points-virgules ; à la fin
+                                </div>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Sauvegarder</strong><br>
+                                <ul class="mt-2">
+                                    <li>Cliquez sur le bouton "Save" ou "Enregistrer"</li>
+                                    <li>Fermez l'éditeur</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        
+                        <h5 class="mt-4"><i class="bi bi-magic"></i> Dernière modification (importante) :</h5>
+                        
+                        <div class="info-box">
+                            <h5><i class="bi bi-link-45deg"></i> Mettre à jour les URLs</h5>
+                            <p>WordPress doit savoir qu'il n'est plus sur "localhost" mais sur Internet. <br> Il faut mettre à jour 2 paramètres dans la base de données :</p>
+                        </div>
+                        
+                        <ol class="custom-list" style="list-style: decimal; padding-left: 20px;" start="7">
+                            <li style="padding-left: 10px;">
+                                <strong>Ouvrir phpMyAdmin</strong><br>
+                                Control Panel → Databases → phpMyAdmin
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Sélectionner votre base</strong><br>
+                                Cliquez sur le nom de votre base de données dans la colonne de gauche
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Ouvrir la table wp_options</strong><br>
+                                Dans la liste des tables, cliquez sur "wp_options" (ou "votre_prefixe_options")
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Modifier siteurl</strong><br>
+                                <ul class="mt-2">
+                                    <li>Trouvez la ligne où "option_name" = "siteurl"</li>
+                                    <li>Cliquez sur le crayon (éditer) à gauche de la ligne</li>
+                                    <li>Dans "option_value", remplacez "http:90//localhost/votre-site" par votre nouvelle URL (exemple : http://votre-site.free.nf)</li>
+                                    <li>Cliquez sur "Exécuter" en bas</li>
+                                </ul>
+                            </li>
+                            
+                            <li style="padding-left: 10px;">
+                                <strong>Modifier home</strong><br>
+                                Faites exactement la même chose pour la ligne où "option_name" = "home"
+                            </li>
+                        </ol>
+                        
+                        <div class="success-box mt-4">
+                            <h5><i class="bi bi-rocket"></i> C'est terminé !</h5>
+                            <p class="mb-0">Votre site WordPress est maintenant en ligne ! <br> Testez-le en allant sur votre URL (exemple : http://votre-site.free.nf)</p>
+                        </div>
+                        
+                        <div class="info-box mt-3">
+                            <h5><i class="bi bi-key"></i> Se connecter à l'administration :</h5>
+                            <p class="mb-0">Pour accéder au tableau de bord WordPress, allez sur : <strong>http://votre-site.free.nf/wp-admin</strong><br>
+                            Utilisez les mêmes identifiants que sur votre site local XAMPP.</p>
+                        </div>
+                        
+                        <button class="btn btn-complete mt-4" onclick="completeStep(8)">
+                            <i class="bi bi-trophy"></i> Configuration terminée !
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Section de félicitations -->
+            <div class="congratulations" id="congratulationsSection">
+                <i class="bi bi-trophy-fill"></i>
+                <h2>Félicitations ! 🎉</h2>
+                <p class="lead">Vous avez réussi à mettre en ligne votre site WordPress !</p>
+                <p>Votre site est maintenant accessible sur Internet. <br> Vous pouvez le partager avec vos amis, votre famille ou vos clients !</p>
+                
+                <div class="mt-4">
+                    <h4>Prochaines étapes recommandées :</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✓ Testez toutes les pages de votre site</li>
+                        <li>✓ Vérifiez que les liens fonctionnent</li>
+                        <li>✓ Assurez-vous que les images s'affichent</li>
+                        <li>✓ Testez les formulaires</li>
+                        <li>✓ Configurez un certificat SSL (HTTPS) dans InfinityFree</li>
+                        <li>✓ Faites des sauvegardes régulières</li>
+                    </ul>
+                </div>
+                
+                <div class="alert alert-light mt-4">
+                    <h5>Besoin d'aide ?</h5>
+                    <p class="mb-0">N'hésitez pas à contacter votre formateur ou à consulter la documentation de WordPress et InfinityFree.</p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Footer -->
+        <div style="background: #f8f9fa; padding: 20px; text-align: center; border-top: 2px solid #e9ecef;">
+            <p class="mb-2"><strong>Guide créé par MODE 83 - Centre de formation numérique</strong></p>
+            <p class="mb-0 text-muted">Pour toute question, contactez votre formateur</p>
+        </div>
+        
+    </div>
+
+    <!-- Bouton retour haut de page -->
+    <div id="backToTop" aria-label="bouton retour en haut de la page" title="Retour haut de page">
+       <i class="bi bi-arrow-up"></i>
+    </div>
+    
+    <!-- Bootstrap 5.3.0 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript personnalisé -->
+    <script>
+        /**
+         * GESTION DES ÉTAPES ET DE LA PROGRESSION
+         * Ce script gère l'interactivité de la page :
+         * - Ouverture/fermeture des étapes (accordéon)
+         * - Suivi de la progression
+         * - Validation des étapes
+         */
+        
+        // Variables globales
+        let completedSteps = [];
+        const totalSteps = 8;
+        
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSteps();
+            loadProgress();
+            updateProgress();
+        });
+        
+        /**
+         * Initialise les événements des en-têtes d'étapes
+         */
+        function initializeSteps() {
+            const stepHeaders = document.querySelectorAll('.step-header');
+            
+            stepHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    toggleStep(this);
+                });
+            });
+        }
+        
+        /**
+         * Ouvre ou ferme une étape (effet accordéon)
+         * @param {HTMLElement} header - L'en-tête de l'étape cliquée
+         */
+        function toggleStep(header) {
+            const stepBody = header.nextElementSibling;
+            const isActive = header.classList.contains('active');
+            
+            // Fermer toutes les autres étapes
+            document.querySelectorAll('.step-header').forEach(h => {
+                h.classList.remove('active');
+                h.nextElementSibling.classList.remove('show');
+            });
+            
+            // Ouvrir ou fermer l'étape cliquée
+            if (!isActive) {
+                header.classList.add('active');
+                stepBody.classList.add('show');
+                
+                // Scroll smooth vers l'étape
+                header.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        /**
+         * Marque une étape comme complétée
+         * @param {number} stepNumber - Numéro de l'étape (1-8)
+         */
+        function completeStep(stepNumber) {
+            // Ajouter l'étape aux étapes complétées si pas déjà présente
+            if (!completedSteps.includes(stepNumber)) {
+                completedSteps.push(stepNumber);
+                
+                // Sauvegarder la progression
+                saveProgress();
+                
+                // Mettre à jour l'affichage
+                updateProgress();
+                
+                // Marquer visuellement l'étape comme complétée
+                const stepCard = document.querySelector(`[data-step="${stepNumber}"]`);
+                const stepHeader = stepCard.querySelector('.step-header');
+                const completeBtn = stepCard.querySelector('.btn-complete');
+                
+                // Changer le style de l'en-tête
+                stepHeader.style.background = 'linear-gradient(135deg, #d1e7dd 0%, #198754 100%)';
+                stepHeader.style.color = 'white';
+                
+                // Désactiver le bouton
+                completeBtn.disabled = true;
+                completeBtn.innerHTML = '<i class="bi bi-check-circle-fill"></i> Étape complétée';
+                
+                // Afficher un message de succès
+                showSuccessMessage(stepCard);
+                
+                // Si toutes les étapes sont complétées
+                if (completedSteps.length === totalSteps) {
+                    showCongratulations();
+                } else {
+                    // Ouvrir automatiquement l'étape suivante
+                    const nextStepNumber = stepNumber + 1;
+                    if (nextStepNumber <= totalSteps) {
+                        setTimeout(() => {
+                            const nextStepCard = document.querySelector(`[data-step="${nextStepNumber}"]`);
+                            const nextStepHeader = nextStepCard.querySelector('.step-header');
+                            toggleStep(nextStepHeader);
+                        }, 1000);
+                    }
+                }
+            }
+        }
+        
+        /**
+         * Met à jour la barre de progression et le compteur
+         */
+        function updateProgress() {
+            const completed = completedSteps.length;
+            const percentage = (completed / totalSteps) * 100;
+            
+            // Mettre à jour la barre de progression
+            const progressBar = document.getElementById('globalProgress');
+            progressBar.style.width = percentage + '%';
+            progressBar.querySelector('.progress-text').textContent = Math.round(percentage) + '%';
+            
+            // Mettre à jour le compteur
+            document.getElementById('completedSteps').textContent = completed;
+            document.getElementById('totalSteps').textContent = totalSteps;
+        }
+        
+        /**
+         * Affiche un message de succès temporaire
+         * @param {HTMLElement} stepCard - La carte de l'étape
+         */
+        function showSuccessMessage(stepCard) {
+            const message = document.createElement('div');
+            message.className = 'alert alert-success mt-3';
+            message.innerHTML = '<i class="bi bi-check-circle-fill"></i> <strong>Excellent !</strong> Cette étape est terminée. Passez à la suivante !';
+            
+            const stepBody = stepCard.querySelector('.step-body');
+            stepBody.appendChild(message);
+            
+            // Retirer le message après 5 secondes
+            setTimeout(() => {
+                message.remove();
+            }, 5000);
+        }
+        
+        /**
+         * Affiche la section de félicitations
+         */
+        function showCongratulations() {
+            const congratsSection = document.getElementById('congratulationsSection');
+            congratsSection.classList.add('show');
+            
+            // Scroll vers les félicitations
+            setTimeout(() => {
+                congratsSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 500);
+            
+            // Confettis (animation simple)
+            createConfetti();
+        }
+        
+        /**
+         * Crée un effet de confettis simple
+         */
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#198754', '#ffc107', '#dc3545'];
+            const congratsSection = document.getElementById('congratulationsSection');
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.transition = 'all 3s ease-in';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.style.top = '100vh';
+                        confetti.style.transform = 'rotate(720deg)';
+                    }, 10);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+        
+        /**
+         * Sauvegarde la progression dans le localStorage
+         */
+        function saveProgress() {
+            localStorage.setItem('wordpressTransferProgress', JSON.stringify(completedSteps));
+        }
+        
+        /**
+         * Charge la progression depuis le localStorage
+         */
+        function loadProgress() {
+            const saved = localStorage.getItem('wordpressTransferProgress');
+            if (saved) {
+                completedSteps = JSON.parse(saved);
+                
+                // Restaurer l'état visuel des étapes complétées
+                completedSteps.forEach(stepNumber => {
+                    const stepCard = document.querySelector(`[data-step="${stepNumber}"]`);
+                    const stepHeader = stepCard.querySelector('.step-header');
+                    const completeBtn = stepCard.querySelector('.btn-complete');
+                    
+                    stepHeader.style.background = 'linear-gradient(135deg, #d1e7dd 0%, #198754 100%)';
+                    stepHeader.style.color = 'white';
+                    
+                    completeBtn.disabled = true;
+                    completeBtn.innerHTML = '<i class="bi bi-check-circle-fill"></i> Étape complétée';
+                });
+                
+                // Afficher les félicitations si tout est fait
+                if (completedSteps.length === totalSteps) {
+                    document.getElementById('congratulationsSection').classList.add('show');
+                }
+            }
+        }
+        
+        /**
+         * Toggle checkbox dans les checklist items
+         * @param {HTMLElement} item - L'élément checklist cliqué
+         */
+        function toggleCheck(item) {
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                item.classList.add('checked');
+            } else {
+                item.classList.remove('checked');
+            }
+        }
+        
+        /**
+         * Copie du texte dans le presse-papiers
+         * @param {string} text - Le texte à copier
+         */
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Feedback visuel
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copié !';
+                btn.style.background = 'rgba(40, 167, 69, 0.3)';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = 'rgba(255,255,255,0.1)';
+                }, 2000);
+            });
+        }
+        
+        /**
+         * Réinitialiser la progression
+         * Restaure l'état initial de toutes les étapes
+         */
+        function resetProgress() {
+            if (confirm('⚠️ Êtes-vous sûr de vouloir réinitialiser votre progression ?\n\nToutes les étapes seront marquées comme non complétées.')) {
+                // Supprimer la sauvegarde
+                localStorage.removeItem('wordpressTransferProgress');
+                
+                // Réinitialiser le tableau des étapes complétées
+                completedSteps = [];
+                
+                // Restaurer l'état visuel de toutes les étapes
+                for (let i = 1; i <= totalSteps; i++) {
+                    const stepCard = document.querySelector(`[data-step="${i}"]`);
+                    const stepHeader = stepCard.querySelector('.step-header');
+                    const completeBtn = stepCard.querySelector('.btn-complete');
+                    
+                    // Restaurer le style de l'en-tête
+                    stepHeader.style.background = '';
+                    stepHeader.style.color = '';
+                    stepHeader.classList.remove('active');
+                    
+                    // Fermer le corps de l'étape
+                    const stepBody = stepCard.querySelector('.step-body');
+                    stepBody.classList.remove('show');
+                    
+                    // Réactiver le bouton
+                    completeBtn.disabled = false;
+                    completeBtn.innerHTML = '<i class="bi bi-check-circle"></i> Étape terminée';
+                    
+                    // Restaurer les checklists
+                    const checklistItems = stepCard.querySelectorAll('.checklist-item');
+                    checklistItems.forEach(item => {
+                        item.classList.remove('checked');
+                        const checkbox = item.querySelector('input[type="checkbox"]');
+                        if (checkbox) {
+                            checkbox.checked = false;
+                        }
+                    });
+                }
+                
+                // Masquer la section de félicitations
+                const congratsSection = document.getElementById('congratulationsSection');
+                congratsSection.classList.remove('show');
+                
+                // Mettre à jour la barre de progression
+                updateProgress();
+                
+                // Scroll vers le haut
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Message de confirmation
+                setTimeout(() => {
+                    alert('✅ Progression réinitialisée avec succès !\n\nVous pouvez recommencer le tutoriel depuis le début.');
+                }, 300);
+            }
+        }
+        
+    </script>
+    <script>
+    // Apparition de la flèche après 300px
+    window.addEventListener('scroll', function () {
+        const btn = document.getElementById('backToTop');
+        if (window.scrollY > 300) {
+            btn.classList.add('show');
+        } else {
+            btn.classList.remove('show');
+        }
+    });
+
+    // Défilement ultra doux vers le haut
+    document.getElementById('backToTop').addEventListener('click', function () {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+</script>
+    
+</body>
+</html>
